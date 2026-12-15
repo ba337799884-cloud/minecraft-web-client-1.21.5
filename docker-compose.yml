@@ -1,0 +1,66 @@
+name: minecraft-web-1215
+
+services:
+  web:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      args:
+        CLIENT_REF: ${CLIENT_REF:-a781948aeb990980adb8e9150b137ecdb201b4ca}
+        DOWNLOAD_SOUNDS: "false"
+        DISABLE_SERVICE_WORKER: "false"
+    container_name: minecraft-web-client
+    restart: unless-stopped
+    init: true
+    depends_on:
+      minecraft:
+        condition: service_healthy
+    ports:
+      - "${WEB_BIND_IP:-0.0.0.0}:${WEB_PORT:-8080}:8080"
+    networks:
+      - game
+    healthcheck:
+      test:
+        - CMD
+        - node
+        - -e
+        - "fetch('http://127.0.0.1:8080/').then(r => process.exit(r.ok ? 0 : 1)).catch(() => process.exit(1))"
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 120s
+
+  minecraft:
+    image: itzg/minecraft-server:java21
+    container_name: minecraft-paper-1.21.5
+    restart: unless-stopped
+    tty: true
+    stdin_open: true
+    environment:
+      EULA: "TRUE"
+      TYPE: PAPER
+      VERSION: "1.21.5"
+      MEMORY: ${MC_MEMORY:-3G}
+      ONLINE_MODE: "TRUE"
+      ENABLE_WHITELIST: "true"
+      WHITELIST: ${MC_WHITELIST:-}
+      OPS: ${MC_OPS:-}
+      MODE: survival
+      DIFFICULTY: normal
+      PVP: "true"
+      MAX_PLAYERS: ${MC_MAX_PLAYERS:-10}
+      VIEW_DISTANCE: ${MC_VIEW_DISTANCE:-6}
+      SIMULATION_DISTANCE: ${MC_SIMULATION_DISTANCE:-4}
+      MOTD: "Private Minecraft 1.21.5 Server"
+      EXISTING_WHITELIST_FILE: MERGE
+      TZ: America/Los_Angeles
+    volumes:
+      - ./data/minecraft-1.21.5:/data
+    expose:
+      - "25565"
+    networks:
+      - game
+
+networks:
+  game:
+    driver: bridge

@@ -1,0 +1,23 @@
+{
+  "version": 1,
+  "defaultProxy": ":8080",
+  "defaultProxies": [],
+  "p2pRelayServer": "wss://p2p.mcraft.fun",
+  "promoteServers": [
+    {
+      "ip": "minecraft:25565",
+      "name": "Private Survival - Minecraft 1.21.5",
+      "version": "1.21.5",
+      "description": "Your self-hosted Paper survival world"
+    }
+  ],
+  "defaultSettings": {
+    "renderDistance": 3,
+    "showMinimap": "never",
+    "preserveDrawingBuffer": false,
+    "activeRenderer": "threejs"
+  },
+  "rightSideText": "Self-hosted Minecraft Java 1.21.5",
+  "splashText": "Play together with friends!",
+  "splashTextFallback": "Welcome!"
+}
