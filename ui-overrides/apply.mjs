@@ -19,6 +19,18 @@ const replaceOnce = (source, oldValue, newValue, label) => {
 fs.copyFileSync(path.join(overrideDir, 'CharacterPicker.tsx'), path.join(reactDir, 'CharacterPicker.tsx'))
 fs.copyFileSync(path.join(overrideDir, 'characterPicker.module.css'), path.join(reactDir, 'characterPicker.module.css'))
 fs.copyFileSync(path.join(overrideDir, 'mainMenu.module.css'), path.join(reactDir, 'mainMenu.module.css'))
+fs.copyFileSync(path.join(overrideDir, 'livePlayerSkin.ts'), path.join(appRoot, 'src', 'livePlayerSkin.ts'))
+
+// Register the saved-character hook after the app's global event emitter is initialized.
+const indexPath = path.join(appRoot, 'src', 'index.ts')
+let indexSource = read(indexPath)
+indexSource = replaceOnce(
+  indexSource,
+  "import './globals'\n",
+  "import './globals'\nimport './livePlayerSkin'\n",
+  'live player skin runtime import'
+)
+write(indexPath, indexSource)
 
 // Add an arm-model control to the existing shared 3D player preview.
 const viewerPath = path.join(reactDir, 'OverlayModelViewer.tsx')
