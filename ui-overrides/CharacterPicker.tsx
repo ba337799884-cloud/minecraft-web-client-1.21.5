@@ -1,4 +1,4 @@
-import React, { useState } from 'react'
+import React, { useEffect, useState } from 'react'
 import { isLikelySkinImageSize, stevePngUrl } from 'minecraft-renderer/src/lib/utils/skins'
 import alexPngUrl from 'mc-assets/dist/other-textures/latest/entity/player/slim/alex.png'
 import { PlayerModelCanvas } from './OverlayModelViewer'
@@ -50,6 +50,14 @@ export default function CharacterPicker({
   const [selection, setSelection] = useState<CharacterSelection>(loadSavedSelection)
   const [fileError, setFileError] = useState('')
   const [saveError, setSaveError] = useState('')
+
+  useEffect(() => {
+    const closeOnEscape = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') onClose()
+    }
+    window.addEventListener('keydown', closeOnEscape)
+    return () => window.removeEventListener('keydown', closeOnEscape)
+  }, [onClose])
 
   const skinUrl = selection.kind === 'steve'
     ? stevePngUrl
@@ -111,7 +119,12 @@ export default function CharacterPicker({
   }
 
   return (
-    <div className={styles.overlay}>
+    <div
+      className={styles.overlay}
+      onMouseDown={(event) => {
+        if (event.target === event.currentTarget) onClose()
+      }}
+    >
       <section className={styles.panel} role='dialog' aria-modal='true' aria-labelledby='character-picker-title'>
         <header className={styles.header}>
           <div>
@@ -125,8 +138,8 @@ export default function CharacterPicker({
           <div className={styles.previewCard}>
             <div className={styles.previewStage}>
               <PlayerModelCanvas
-                width={230}
-                height={270}
+                width={150}
+                height={180}
                 skinUrl={skinUrl}
                 modelType={selection.modelType}
                 followCursor
@@ -190,14 +203,13 @@ export default function CharacterPicker({
             {fileError && <p className={styles.error}>{fileError}</p>}
             {saveError && <p className={styles.error}>{saveError}</p>}
             <p className={styles.helper}>
-              PNG skin files must be 64×64 or 64×32 pixels. You can choose Classic or Slim arms for a custom skin.
+              PNG skins must be 64×64 or 64×32 pixels. Classic and Slim arm styles are available for custom skins.
             </p>
           </div>
         </div>
 
         <p className={styles.accountNote}>
-          This saves a character preview in this browser. Your private online server uses the skin on the Java account you sign in with.
-          To show a custom skin to your friends, apply it to that account in the Minecraft Launcher.
+          This is a local preview. To show your custom skin to friends, apply it to the Java account you use to sign in.
           <a href='https://www.minecraft.net/en-us/article/what-is-minecraft-skin' target='_blank' rel='noopener noreferrer'>
             Skin instructions
           </a>
@@ -205,7 +217,7 @@ export default function CharacterPicker({
 
         <footer className={styles.footer}>
           <Button onClick={onClose}>Cancel</Button>
-          <Button onClick={saveSelection}>Save Character</Button>
+          <Button onClick={saveSelection}>Done</Button>
         </footer>
       </section>
     </div>
