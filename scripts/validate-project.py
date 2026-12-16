@@ -133,6 +133,6 @@ invalid_radius = subprocess.run(
     check=False,
 )
 assert invalid_radius.returncode != 0
-assert "between 128 and 512" in invalid_radius.stdout + invalid_radius.stderr
+assert "128 to 512" in invalid_radius.stdout + invalid_radius.stderr
 
 print("PASS: deployment wiring, Chromebook profile, Chunky configuration, and setup tests are consistent.")
