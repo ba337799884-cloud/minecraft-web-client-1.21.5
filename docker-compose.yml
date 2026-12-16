@@ -51,6 +51,8 @@ services:
       MAX_PLAYERS: ${MC_MAX_PLAYERS:-10}
       VIEW_DISTANCE: ${MC_VIEW_DISTANCE:-6}
       SIMULATION_DISTANCE: ${MC_SIMULATION_DISTANCE:-4}
+      MODRINTH_PROJECTS: |
+        chunky
       MOTD: "Private Minecraft 1.21.5 Server"
       EXISTING_WHITELIST_FILE: MERGE
       TZ: America/Los_Angeles
