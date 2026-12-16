@@ -21,6 +21,18 @@ readme = (ROOT / "README.md").read_text()
 assert config.get("defaultProxy") == ":8080"
 assert config.get("p2pRelayServer", "").startswith("wss://")
 assert config.get("defaultUsername") == "Player{0-9999}"
+ui_dir = ROOT / "ui-overrides"
+assert (ui_dir / "apply.mjs").is_file()
+assert (ui_dir / "CharacterPicker.tsx").is_file()
+assert (ui_dir / "characterPicker.module.css").is_file()
+assert (ui_dir / "mainMenu.module.css").is_file()
+ui_patch = (ui_dir / "apply.mjs").read_text()
+character_picker = (ui_dir / "CharacterPicker.tsx").read_text()
+assert "COPY ui-overrides /tmp/ui-overrides" in (ROOT / "Dockerfile").read_text()
+assert "node /tmp/ui-overrides/apply.mjs /app /tmp/ui-overrides" in (ROOT / "Dockerfile").read_text()
+assert "Private Survival" in ui_patch and "character-screen-button" in ui_patch
+assert "PlayerModelCanvas" in character_picker and "Save Character" in character_picker
+assert "isLikelySkinImageSize" in character_picker and "alexPngUrl" in character_picker
 servers = config.get("promoteServers", [])
 assert any(
     server.get("ip") == "minecraft:25565" and server.get("version") == "1.21.5"
