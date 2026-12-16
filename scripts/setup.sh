@@ -36,7 +36,10 @@ printf "Do not enter your email, password, or Microsoft access code.\n\n"
 
 while :; do
   printf "Your Minecraft Java username: "
-  IFS= read -r owner || owner=""
+  if ! IFS= read -r owner; then
+    echo "ERROR: No username was entered."
+    exit 1
+  fi
   if valid_name "$owner"; then
     break
   fi
