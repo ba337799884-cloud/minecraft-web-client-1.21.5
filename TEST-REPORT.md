@@ -2,25 +2,29 @@
 
 Date: 2026-12-16
 
-## Static checks passed
+## CI checks passed
 
 The latest GitHub Actions run completed successfully.
 
 - JSON configuration parsed successfully.
 - Docker Compose configuration passed validation using the example environment.
-- Shell syntax checks passed for `scripts/setup.sh` and `scripts/smoke-test.sh`.
-- Deployment wiring confirms the browser app connects to the Paper 1.21.5 server on the private Docker network.
-- Guided setup tests accepted valid Minecraft usernames, generated the expected whitelist/operator entries, rejected an invalid username, and confirmed private `.env` permissions.
-- Chromebook performance profile checks confirmed the 2-chunk render distance, 60 FPS pacing cap, adaptive resolution, automatic smoothness, and reduced-cost renderer settings are configured and enforced.
+- Shell syntax checks passed for the setup, smoke-test, and world-pre-generation scripts.
+- The home-screen patch applied successfully to the pinned upstream Minecraft Web Client revision.
+- The browser-client Docker image built successfully with the custom home menu and character chooser included.
+- Project validation passed for deployment wiring, the Chromebook performance profile, Chunky configuration, setup wizard, and private .env file permissions.
+- The home screen keeps the client's live Minecraft panorama and title logo, and includes Singleplayer, Multiplayer, Private Survival, Options, Quit Game, and a bottom-right character button.
+- The character chooser build includes a 3D Steve/Alex preview and a PNG skin upload control with file type and dimension checks.
 
-## Runtime checks still required
+## Live play checks still required
 
-- Docker image build and container startup have not been run by GitHub Actions.
+- The updated Docker image has built in CI, but the full Codespaces deployment smoke test has not yet been rerun with the updated image.
+- The character chooser's saved skin is a local browser preview. The private online Paper server still displays the skin attached to each player's authenticated Java Edition account.
 - A real Chromebook FPS measurement has not been performed.
 - A real two-player browser session using two Java Edition accounts has not been tested here.
-- Run `sh scripts/smoke-test.sh` in the Codespace to build the browser client, start the Paper server, and wait for both health checks.
-- Then test a browser join with two Java Edition accounts and measure FPS on the Chromebook.
+- Run `git pull` and then `sh scripts/smoke-test.sh` in the Codespace to rebuild and start both services.
+- Open port 8080 and verify the main menu, click the bottom-right character icon, select Steve or Alex, and upload a valid PNG skin to test the preview.
+- Then test joining the Paper server with the owner and a friend using their own Java Edition accounts.
 
 The 60 FPS setting is a cap, not a guarantee. Actual frame rate depends on Chromebook hardware, graphics drivers, browser, resolution, world complexity, and network conditions.
 
-Do not describe the deployment as fully runtime-tested until the Docker smoke test and a two-player join test both pass.
+Do not describe the Codespaces deployment or multiplayer session as fully runtime-tested until those live checks pass.
