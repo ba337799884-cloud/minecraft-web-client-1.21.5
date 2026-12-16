@@ -10,6 +10,8 @@ The latest GitHub Actions run completed successfully.
 - Docker Compose configuration passed validation using the example environment.
 - Shell syntax checks passed for the setup, smoke-test, and world-pre-generation scripts.
 - The home-screen patch applied successfully to the pinned upstream Minecraft Web Client revision.
+- The renderer build patch removed the classic menu's decorative squid models; the live game renderer is not changed.
+- The home-screen CSS and footer were adjusted to prevent the logo, three main buttons, bottom actions, and build text from overlapping or clipping.
 - The browser-client Docker image built successfully with the custom home menu and character chooser included.
 - Project validation passed for deployment wiring, the Chromebook performance profile, Chunky configuration, setup wizard, and private .env file permissions.
 - The home screen keeps the client's live Minecraft panorama and title logo, and includes Singleplayer, Multiplayer, Private Survival, Options, Quit Game, and a bottom-right character button.
@@ -17,7 +19,7 @@ The latest GitHub Actions run completed successfully.
 
 ## Live play checks still required
 
-- The updated Docker image has built in CI, but the full Codespaces deployment smoke test has not yet been rerun with the updated image.
+- The updated Docker image has built in CI with the renderer and layout fixes, but the full Codespaces deployment smoke test has not yet been rerun with this latest image.
 - The character chooser's saved skin is a local browser preview. The private online Paper server still displays the skin attached to each player's authenticated Java Edition account.
 - A real Chromebook FPS measurement has not been performed.
 - A real two-player browser session using two Java Edition accounts has not been tested here.
