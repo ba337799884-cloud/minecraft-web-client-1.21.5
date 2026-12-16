@@ -15,10 +15,20 @@ jobs:
         run: python -m json.tool config.json >/dev/null
       - name: Validate Docker Compose config
         run: docker compose --env-file .env.example config -q
-      - name: Check shell script syntax
+      - name: Check shell and UI patch syntax
         run: |
           sh -n scripts/setup.sh
           sh -n scripts/smoke-test.sh
           sh -n scripts/pregenerate-world.sh
+          node --check ui-overrides/apply.mjs
+      - name: Apply UI patch to pinned upstream source
+        run: |
+          git init /tmp/minecraft-web-client
+          git -C /tmp/minecraft-web-client remote add origin https://github.com/zardoy/minecraft-web-client.git
+          git -C /tmp/minecraft-web-client fetch --depth 1 origin a781948aeb990980adb8e9150b137ecdb201b4ca
+          git -C /tmp/minecraft-web-client checkout --detach FETCH_HEAD
+          node ui-overrides/apply.mjs /tmp/minecraft-web-client "$GITHUB_WORKSPACE/ui-overrides"
+          test -f /tmp/minecraft-web-client/src/react/CharacterPicker.tsx
+          grep -q "Private Survival" /tmp/minecraft-web-client/src/react/MainMenu.tsx
       - name: Check deployment wiring and setup behavior
         run: python scripts/validate-project.py
