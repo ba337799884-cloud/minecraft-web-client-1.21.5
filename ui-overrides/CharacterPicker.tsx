@@ -213,7 +213,7 @@ export default function CharacterPicker({
         </div>
 
         <p className={styles.accountNote}>
-          This is a local preview. To show your custom skin to friends, apply it to the Java account you use to sign in.
+          This skin will also be applied to your in-game player in this browser. To show it to friends, apply it to the Java account you use to sign in.
           <a href='https://www.minecraft.net/en-us/article/what-is-minecraft-skin' target='_blank' rel='noopener noreferrer'>
             Skin instructions
           </a>
