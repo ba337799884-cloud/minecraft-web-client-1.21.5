@@ -112,6 +112,10 @@ export default function CharacterPicker({
     try {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(selection))
       onApply?.(selection.name)
+      const applySavedSkin = (globalThis as any).applySavedCharacterSkin
+      if (typeof applySavedSkin === 'function') {
+        void applySavedSkin()
+      }
       onClose()
     } catch {
       setSaveError('The browser could not save this skin. Try a smaller PNG.')
