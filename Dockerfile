@@ -10,6 +10,8 @@ RUN git init -q \
     && git checkout -q --detach FETCH_HEAD
 
 COPY config.json /app/config.json
+COPY ui-overrides /tmp/ui-overrides
+RUN node /tmp/ui-overrides/apply.mjs /app /tmp/ui-overrides
 
 RUN corepack enable \
     && node ./scripts/dockerPrepare.mjs \
