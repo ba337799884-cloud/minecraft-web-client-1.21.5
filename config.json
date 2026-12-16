@@ -61,5 +61,6 @@
   },
   "rightSideText": "Minecraft 1.21.5 — Chromebook Performance",
   "splashText": "Smooth survival with friends!",
-  "splashTextFallback": "Welcome!"
+  "splashTextFallback": "Welcome!",
+  "defaultUsername": "Player{0-9999}"
 }
