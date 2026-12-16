@@ -16,12 +16,13 @@ The latest GitHub Actions run completed successfully.
 - Project validation passed for deployment wiring, the Chromebook performance profile, Chunky configuration, setup wizard, and private .env file permissions.
 - The home screen keeps the client's live Minecraft panorama and title logo, and includes Singleplayer, Multiplayer, Private Survival, Options, Quit Game, and a bottom-right character button.
 - The character chooser build includes a 3D Steve/Alex preview and a PNG skin upload control with file type and dimension checks.
+- Saved character selections are connected to the renderer's `applyTemporaryPlayerSkinOverride` method; the runtime applies the selected skin to the local player body and first-person hand after `gameLoaded`.
 - The character chooser is compact (520px maximum width) with a 150×180 preview; Done saves and closes it, and Escape/outside-click also close it.
 
 ## Live play checks still required
 
 - The updated Docker image has built in CI with the renderer and layout fixes, but the full Codespaces deployment smoke test has not yet been rerun with this latest image.
-- The character chooser's saved skin is a local browser preview. The private online Paper server still displays the skin attached to each player's authenticated Java Edition account.
+- The in-game skin override is local to this browser client; the server and other players still use the authenticated Java Edition account skin. A live browser play test is still required to confirm the selected skin displays in-world.
 - A real Chromebook FPS measurement has not been performed.
 - A real two-player browser session using two Java Edition accounts has not been tested here.
 - Run `git pull` and then `sh scripts/smoke-test.sh` in the Codespace to rebuild and start both services.
