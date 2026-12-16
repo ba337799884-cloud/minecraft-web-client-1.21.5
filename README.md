@@ -1,44 +1,71 @@
 # Minecraft Web Client 1.21.5
 
-Self-hosted browser Minecraft using the zardoy Minecraft Web Client and a persistent Paper 1.21.5 server.
+A self-hosted browser Minecraft client with a persistent Paper 1.21.5 survival server. The browser client is built from the pinned [zardoy Minecraft Web Client](https://github.com/zardoy/minecraft-web-client) revision in the Dockerfile.
 
 ## Start in GitHub Codespaces (Chromebook-friendly)
 
-1. Open this repository and choose Code, Codespaces, Create codespace on main.
-2. In the terminal, run:
-   cp .env.example .env
-   nano .env
-3. Replace YourJavaName,FriendJavaName in MC_WHITELIST with the exact Minecraft Java Edition profile names of everyone allowed to join. Put your own Java profile name in MC_OPS. Each player needs their own Java Edition account. Never put passwords or access tokens in .env.
-4. Save in nano with Ctrl+O, Enter, then exit with Ctrl+X.
-5. Build and start:
+1. Open this repository: [minecraft-web-client-1.21.5](https://github.com/ba337799884-cloud/minecraft-web-client-1.21.5).
+2. Choose **Code → Codespaces → Create codespace on main**.
+3. In the Codespaces terminal, run:
+
+   ```sh
+   sh scripts/setup.sh
+   ```
+
+4. Enter your exact Minecraft **Java Edition profile name** when asked. Enter your friends' Java usernames separated by commas, or press Enter to skip. The script creates a private `.env` file and validates the usernames. You do not need to open nano.
+5. Build and start the server:
+
+   ```sh
    docker compose config -q
    docker compose build
    docker compose up -d
    docker compose ps
-6. Wait until the web app and Paper health checks show healthy. In the Codespaces Ports tab, open port 8080 in your browser.
+   ```
 
-Keep the forwarded port Private. This app includes a TCP network proxy; do not expose it publicly without a properly authenticated access layer.
+6. Wait for the web and Minecraft containers to become healthy. In the Codespaces **Ports** tab, open port **8080** in your browser.
+
+Keep the forwarded port **Private**. This app includes a TCP network proxy; do not expose it publicly or port-forward it to the internet. For friends outside your home network, use a private, authenticated network connection.
+
+### Important account requirement
+
+Every player must own Minecraft Java Edition and sign in with their own account in the browser client. This is not an Eaglercraft/offline account system. Only usernames in `MC_WHITELIST` can join. Never enter a password, email address, or Microsoft access token in `.env`.
 
 ## Start on your own computer
 
-Install Docker Desktop (Windows/macOS) or Docker Engine with Compose v2 (Linux), clone this repository, copy .env.example to .env, edit the Java profile names, then run the Docker Compose commands above. Open http://localhost:8080.
+Install Docker Desktop (Windows/macOS) or Docker Engine with Docker Compose v2 (Linux), clone this repository, run `sh scripts/setup.sh`, then run the Docker Compose commands above. Open `http://localhost:8080`.
 
 ## Play with friends
 
-The Paper server keeps one shared, persistent survival world. Friends on the same home network can open http://HOST-LAN-IP:8080 and join Private Survival - Minecraft 1.21.5 from Multiplayer. For friends on other networks, use a private, authenticated network connection. Do not port-forward port 8080 or publish the bundled proxy directly to the internet.
+The Paper server keeps one shared, persistent survival world. Friends on the same home network can open `http://HOST-LAN-IP:8080` and join **Private Survival - Minecraft 1.21.5** from Multiplayer. All players must be listed in `MC_WHITELIST` and sign in with their own Java Edition account.
 
-All players must be listed in MC_WHITELIST and sign in with their own Java Edition account. The old Eaglercraft world folder is not deleted or modified; this setup creates a separate world under data/minecraft-1.21.5/.
+The old Eaglercraft world folder is not deleted or modified. This project stores its separate world under `data/minecraft-1.21.5/`.
 
-## Helpful commands
+## Useful commands
 
-- docker compose ps
-- docker compose logs -f web
-- docker compose logs -f minecraft
-- docker compose exec minecraft rcon-cli list
-- docker compose down
+```sh
+# Check containers and health
+docker compose ps
 
-Run the automated Docker startup check with: sh scripts/smoke-test.sh
+# Follow browser-client logs
+docker compose logs -f web
 
-## Verification limits
+# Follow Minecraft server logs
+docker compose logs -f minecraft
 
-Static checks are included in TEST-REPORT.md and a GitHub Actions workflow. This deployment has not been Docker-built or tested with two real browser players in this environment. Run the smoke test on a Docker host, then test a join with two Java Edition accounts before relying on it. Smoothness depends on the server host, each player's browser/GPU, network latency, and player count.
+# List online players (from the server container)
+docker compose exec minecraft rcon-cli list
+
+# Stop the services (world data is kept)
+docker compose down
+
+# Run the Docker build/start/health smoke test
+sh scripts/smoke-test.sh
+```
+
+To change the allowed players later, edit the `MC_WHITELIST` line in your local `.env` file and restart the Minecraft service with `docker compose up -d`. Put your own Java username in `MC_OPS` to make yourself a server operator.
+
+## Checks and verification
+
+GitHub Actions checks the JSON configuration, Compose file, setup script, smoke-test script, and deployment wiring. The setup script is also tested with valid and invalid sample usernames.
+
+A successful static check does not prove that Docker can build on every host or that two real accounts can join. Run `sh scripts/smoke-test.sh` on your Codespace, then test a browser join with two Java Edition accounts. Smoothness depends on the server host, each player's browser/GPU, network latency, and player count.
