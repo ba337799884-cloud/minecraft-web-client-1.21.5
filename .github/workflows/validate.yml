@@ -30,5 +30,7 @@ jobs:
           node ui-overrides/apply.mjs /tmp/minecraft-web-client "$GITHUB_WORKSPACE/ui-overrides"
           test -f /tmp/minecraft-web-client/src/react/CharacterPicker.tsx
           grep -q "Private Survival" /tmp/minecraft-web-client/src/react/MainMenu.tsx
+      - name: Build browser client Docker image
+        run: docker build --tag minecraft-web-client-check:ci .
       - name: Check deployment wiring and setup behavior
         run: python scripts/validate-project.py
