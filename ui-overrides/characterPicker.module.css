@@ -1,0 +1,239 @@
+.overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px;
+  background: rgba(0, 0, 0, 0.76);
+  color: #fff;
+  font-family: minecraft, mojangles, monospace;
+}
+
+.panel {
+  width: min(760px, 96vw);
+  max-height: 94vh;
+  overflow: auto;
+  padding: 16px;
+  border: 2px solid #bdbdbd;
+  background: rgba(28, 28, 28, 0.97);
+  box-shadow: 0 4px 0 #444, 0 10px 32px rgba(0, 0, 0, 0.65);
+  text-shadow: 1px 1px #111;
+}
+
+.header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.header h1 {
+  font-size: 18px;
+  font-weight: normal;
+  text-align: left;
+  margin-bottom: 5px;
+}
+
+.header p {
+  font-size: 11px;
+  color: #c5c5c5;
+}
+
+.closeButton {
+  width: 30px;
+  height: 30px;
+  border: 1px solid #888;
+  background: #555;
+  color: white;
+  font: inherit;
+  font-size: 22px;
+  cursor: pointer;
+}
+
+.content {
+  display: grid;
+  grid-template-columns: minmax(210px, 250px) minmax(0, 1fr);
+  gap: 18px;
+  align-items: stretch;
+}
+
+.previewCard {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  border: 1px solid #666;
+  background: linear-gradient(rgba(0, 0, 0, 0.2), rgba(0, 0, 0, 0.42));
+  padding: 8px;
+}
+
+.previewStage {
+  width: 230px;
+  max-width: 100%;
+  height: 270px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-image: linear-gradient(45deg, #303030 25%, transparent 25%), linear-gradient(-45deg, #303030 25%, transparent 25%), linear-gradient(45deg, transparent 75%, #303030 75%), linear-gradient(-45deg, transparent 75%, #303030 75%);
+  background-size: 20px 20px;
+  background-position: 0 0, 0 10px, 10px -10px, -10px 0;
+}
+
+.previewName {
+  margin-top: 8px;
+  font-size: 15px;
+}
+
+.previewSubtext {
+  margin-top: 3px;
+  font-size: 10px;
+  color: #bdbdbd;
+}
+
+.controls {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  min-width: 0;
+}
+
+.sectionLabel {
+  color: #e0e0e0;
+  font-size: 12px;
+  margin-top: 2px;
+}
+
+.choiceGrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.choice,
+.uploadButton {
+  min-height: 54px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 5px;
+  padding: 8px 10px;
+  border: 1px solid #858585;
+  background: linear-gradient(#777, #505050);
+  color: white;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.choice strong {
+  font-size: 13px;
+  font-weight: normal;
+}
+
+.choice span {
+  font-size: 10px;
+  color: #d1d1d1;
+}
+
+.selectedChoice,
+.modelSelected {
+  outline: 2px solid #f1d75b;
+  border-color: #f1d75b;
+}
+
+.uploadButton {
+  min-height: 38px;
+  align-items: center;
+  flex-direction: row;
+  justify-content: center;
+  font-size: 12px;
+}
+
+.uploadButton input {
+  display: none;
+}
+
+.modelPicker {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 11px;
+}
+
+.modelButtons {
+  display: flex;
+  gap: 6px;
+}
+
+.modelButtons button {
+  padding: 6px 10px;
+  border: 1px solid #858585;
+  background: #555;
+  color: #fff;
+  font: inherit;
+  font-size: 10px;
+  cursor: pointer;
+}
+
+.helper,
+.error {
+  font-size: 10px;
+  line-height: 1.45;
+}
+
+.helper {
+  color: #bbb;
+}
+
+.error {
+  color: #ff8888;
+}
+
+.accountNote {
+  margin-top: 14px;
+  padding-top: 10px;
+  border-top: 1px solid #555;
+  color: #d0d0d0;
+  font-size: 10px;
+  line-height: 1.6;
+}
+
+.accountNote a {
+  display: inline-block;
+  margin-left: 6px;
+  color: #ffe679;
+  text-decoration: underline;
+}
+
+.footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 14px;
+}
+
+@media (max-width: 600px) {
+  .panel {
+    padding: 10px;
+  }
+
+  .content {
+    grid-template-columns: 1fr;
+  }
+
+  .previewStage {
+    height: 200px;
+  }
+
+  .previewCard {
+    padding: 5px;
+  }
+
+  .choice {
+    min-height: 48px;
+  }
+}
