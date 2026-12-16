@@ -15,7 +15,9 @@ jobs:
         run: python -m json.tool config.json >/dev/null
       - name: Validate Docker Compose config
         run: docker compose --env-file .env.example config -q
-      - name: Check smoke-test shell syntax
-        run: sh -n scripts/smoke-test.sh
-      - name: Check deployment wiring
+      - name: Check shell script syntax
+        run: |
+          sh -n scripts/setup.sh
+          sh -n scripts/smoke-test.sh
+      - name: Check deployment wiring and setup behavior
         run: python scripts/validate-project.py
