@@ -27,8 +27,10 @@ assert (ui_dir / "CharacterPicker.tsx").is_file()
 assert (ui_dir / "characterPicker.module.css").is_file()
 assert (ui_dir / "mainMenu.module.css").is_file()
 assert (ui_dir / "patch-renderer.mjs").is_file()
+assert (ui_dir / "livePlayerSkin.ts").is_file()
 ui_patch = (ui_dir / "apply.mjs").read_text()
 renderer_patch = (ui_dir / "patch-renderer.mjs").read_text()
+live_skin = (ui_dir / "livePlayerSkin.ts").read_text()
 menu_css = (ui_dir / "mainMenu.module.css").read_text()
 character_picker = (ui_dir / "CharacterPicker.tsx").read_text()
 assert "COPY ui-overrides /tmp/ui-overrides" in (ROOT / "Dockerfile").read_text()
@@ -39,6 +41,10 @@ assert "scale(1)" in menu_css and "width: min(220px, 82vw)" in menu_css
 assert "bottom: 15px" in menu_css and "font-size: 6px" in menu_css
 assert "fontSize: 6," in ui_patch
 assert "Private Survival" in ui_patch and "character-screen-button" in ui_patch
+assert "livePlayerSkin.ts" in ui_patch and "import './livePlayerSkin'" in ui_patch
+assert "applyTemporaryPlayerSkinOverride" in live_skin
+assert "mwc-selected-character-v1" in live_skin and "gameLoaded" in live_skin
+assert "applySavedCharacterSkin" in character_picker
 assert "PlayerModelCanvas" in character_picker and "Done" in character_picker
 assert "width={150}" in character_picker and "height={180}" in character_picker
 assert "onClose()" in character_picker and "closeOnEscape" in character_picker
