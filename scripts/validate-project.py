@@ -17,7 +17,6 @@ compose = yaml.safe_load((ROOT / "docker-compose.yml").read_text())
 dockerfile = (ROOT / "Dockerfile").read_text()
 env_example = (ROOT / ".env.example").read_text()
 readme = (ROOT / "README.md").read_text()
-setup_script = ROOT / "scripts" / "setup.sh"
 
 assert config.get("defaultProxy") == ":8080"
 assert config.get("p2pRelayServer", "").startswith("wss://")
@@ -26,6 +25,36 @@ assert any(
     server.get("ip") == "minecraft:25565" and server.get("version") == "1.21.5"
     for server in servers
 )
+
+# Validate the locked Chromebook performance preset against the upstream client's supported options.
+performance = config.get("defaultSettings", {})
+forced = config.get("forceSettings", {})
+expected_performance = {
+    "renderDistance": 2,
+    "frameLimit": 60,
+    "autoSmoothness": True,
+    "renderResolution": "auto",
+    "rendererWorldPerformance": "low-energy",
+    "sunShadows": "off",
+    "colorGrading": "off",
+    "cloudsRendering": False,
+    "wavingGrass": False,
+    "animatedTextures": "basic",
+    "preserveDrawingBuffer": False,
+    "gpuPreference": "high-performance",
+    "clientLighting": False,
+    "entityLighting": False,
+    "starfieldRendering": False,
+    "antialiasing": "off",
+    "bloom": False,
+    "godRays": False,
+    "vignette": False,
+    "motionBlur": False,
+    "renderDebug": "none",
+}
+for key, value in expected_performance.items():
+    assert performance.get(key) == value, f"Wrong performance setting: {key}"
+    assert forced.get(key) is True, f"Performance setting is not enforced: {key}"
 
 services = compose["services"]
 assert {"web", "minecraft"}.issubset(services)
@@ -50,7 +79,10 @@ compose_text = (ROOT / "docker-compose.yml").read_text()
 assert f"CLIENT_REF: ${{CLIENT_REF:-{commit.group(1)}}}" in compose_text
 assert "CLIENT_REF=" + commit.group(1) in env_example
 assert "sh scripts/setup.sh" in readme
-assert "sh scripts/setup.sh" in readme and "sh scripts/smoke-test.sh" in readme
+assert "sh scripts/smoke-test.sh" in readme
+assert "60 FPS" in readme and "not a promise" in readme
+assert "Chromebook performance profile" in readme
+setup_script = ROOT / "scripts" / "setup.sh"
 assert setup_script.is_file()
 
 # Exercise setup in isolated temporary folders; never touch a developer's .env.
@@ -67,7 +99,6 @@ def run_setup(input_text: str) -> tuple[subprocess.CompletedProcess[str], Path]:
         capture_output=True,
         check=False,
     )
-    # Keep the temporary directory alive for the caller through a path attribute.
     setattr(result, "_test_tempdir", temp)
     return result, folder
 
@@ -84,4 +115,4 @@ assert invalid.returncode != 0
 assert not (invalid_folder / ".env").exists()
 invalid._test_tempdir.cleanup()
 
-print("PASS: deployment wiring is consistent; setup accepts valid names, rejects invalid names, and creates a private .env.")
+print("PASS: deployment wiring, Chromebook profile, and private setup tests are consistent.")
