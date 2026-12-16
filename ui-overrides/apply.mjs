@@ -150,7 +150,7 @@ const menuReplacement = `      <div className={styles.menu}>
           icon={pixelartIcons.user}
           data-test-id='character-screen-button'
           initialTooltip={{
-            content: `Choose character (${characterName})`,
+            content: 'Choose character (' + characterName + ')',
             placement: 'top',
           }}
           onClick={() => setCharacterPickerOpen(true)}
