@@ -67,9 +67,12 @@ for (const [oldValue, label] of [
 ]) {
   menu = replaceOnce(menu, oldValue, '', label)
 }
-const withoutUnusedMapsRegex = menu.replace(/^const httpsRegex = .*\\r?\\n\\r?\\n/m, '')
-if (withoutUnusedMapsRegex === menu) throw new Error('UI patch could not find the old maps URL regex')
-menu = withoutUnusedMapsRegex
+const menuLines = menu.split('\n')
+const mapsRegexLine = menuLines.findIndex(line => line.startsWith('const httpsRegex ='))
+if (mapsRegexLine < 0) throw new Error('UI patch could not find the old maps URL regex')
+menuLines.splice(mapsRegexLine, 1)
+if (menuLines[mapsRegexLine] === '') menuLines.splice(mapsRegexLine, 1)
+menu = menuLines.join('\n')
 menu = replaceOnce(
   menu,
   "import Button from './Button'\n",
