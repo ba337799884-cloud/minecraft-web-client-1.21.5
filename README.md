@@ -17,7 +17,9 @@ The 60 FPS setting is a cap, not a promise that every Chromebook will reach 60 F
 
 ## Home screen and character chooser
 
-The home screen uses the live Minecraft panorama and title logo, with large **Singleplayer**, **Multiplayer**, and **Private Survival** buttons. The bottom row has Language, Options, Quit Game, and a character icon. The Private Survival button opens the multiplayer list for your self-hosted Paper world; it is not Microsoft Realms.
+The home screen uses the Minecraft panorama and title logo, with **Singleplayer**, **Multiplayer**, and **Private Survival** buttons. The lower row contains Language, Options, Quit Game, and the character icon. The layout is sized to keep the logo, all three main buttons, and the lower row from overlapping on common desktop and Chromebook screen sizes.
+
+The classic menu panorama is kept clear of decorative squid models, which previously appeared as dark floating shapes in the sky. This affects only the title-screen background; squid and other entities in the actual game world are unchanged.
 
 Click the character icon in the bottom-right corner to open the character chooser. It includes:
 
