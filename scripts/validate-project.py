@@ -26,10 +26,18 @@ assert (ui_dir / "apply.mjs").is_file()
 assert (ui_dir / "CharacterPicker.tsx").is_file()
 assert (ui_dir / "characterPicker.module.css").is_file()
 assert (ui_dir / "mainMenu.module.css").is_file()
+assert (ui_dir / "patch-renderer.mjs").is_file()
 ui_patch = (ui_dir / "apply.mjs").read_text()
+renderer_patch = (ui_dir / "patch-renderer.mjs").read_text()
+menu_css = (ui_dir / "mainMenu.module.css").read_text()
 character_picker = (ui_dir / "CharacterPicker.tsx").read_text()
 assert "COPY ui-overrides /tmp/ui-overrides" in (ROOT / "Dockerfile").read_text()
 assert "node /tmp/ui-overrides/apply.mjs /app /tmp/ui-overrides" in (ROOT / "Dockerfile").read_text()
+assert "node /tmp/ui-overrides/patch-renderer.mjs /app" in (ROOT / "Dockerfile").read_text()
+assert "new EntityMesh('1.16.4', 'squid')" in renderer_patch
+assert "scale(1)" in menu_css and "width: min(220px, 82vw)" in menu_css
+assert "bottom: 15px" in menu_css and "font-size: 6px" in menu_css
+assert "fontSize: 6," in ui_patch
 assert "Private Survival" in ui_patch and "character-screen-button" in ui_patch
 assert "PlayerModelCanvas" in character_picker and "Save Character" in character_picker
 assert "isLikelySkinImageSize" in character_picker and "alexPngUrl" in character_picker
