@@ -8,12 +8,34 @@ The bundled client starts with a low-load profile intended to improve frame paci
 
 - 2-chunk render distance.
 - 60 FPS frame pacing cap, rather than an unlimited loop that can compete with chunk loading.
-- Adaptive resolution and automatic smoothness: the client can lower its drawing resolution and reduce render distance temporarily when it detects stutter.
+- Adaptive resolution and automatic smoothness.
 - Low-energy chunk meshing, with the WASM mesher retained.
 - Sun shadows, clouds, waving grass, expensive lighting work, and extra visual effects disabled.
 - Entities remain enabled so players, mobs, and other moving game objects still render.
 
 The 60 FPS setting is a cap, not a promise that every Chromebook will reach 60 FPS. Actual performance depends on the Chromebook model, GPU, CPU, memory, browser, screen resolution, world, and network. Some devices may run below 60 FPS. The performance settings are locked in the bundled configuration so the profile is applied consistently.
+
+## Faster world exploration
+
+The Paper server automatically downloads the Chunky plugin. Chunky can pre-generate a small area around the world spawn so the server has terrain ready before players explore it. This can reduce pauses caused by generating brand-new chunks during travel.
+
+Pre-generation is manual on purpose: generating chunks uses CPU, memory, and disk, so doing it while people are playing can cause temporary lag. Start with the safe 256-block radius:
+
+```sh
+sh scripts/pregenerate-world.sh
+```
+
+Run this from the Codespaces terminal after both containers are running, preferably when nobody is online. The script prepares a circle around spawn and limits the allowed radius to 128–512 blocks. It does not delete or reset your world.
+
+To check progress or control the task:
+
+```sh
+docker compose exec -T minecraft rcon-cli "chunky progress"
+docker compose exec -T minecraft rcon-cli "chunky pause"
+docker compose exec -T minecraft rcon-cli "chunky continue"
+```
+
+Use `chunky pause` if the server starts feeling slow. Once an area is generated, exploring inside that area should require less new chunk generation. New terrain outside the pre-generated area will still need to generate normally.
 
 ## Start in GitHub Codespaces (Chromebook-friendly)
 
@@ -74,6 +96,8 @@ To change the allowed players later, edit the `MC_WHITELIST` line in your local 
 
 ## Checks and verification
 
-GitHub Actions checks the JSON configuration, Compose file, setup script, smoke-test script, and deployment wiring. The configuration validator also checks that the Chromebook performance profile contains the expected render limits and effects.
+GitHub Actions checks the JSON configuration, Compose file, shell scripts, and deployment wiring. The configuration validator checks the Chromebook performance settings and that the pre-generation helper is present and bounded.
 
-A successful static check does not prove that Docker can build on every host or that a specific Chromebook will maintain 60 FPS. Run `sh scripts/smoke-test.sh` in your Codespace to build the browser client and start the Paper server. Actual FPS must be measured in-game on the Chromebook.
+A successful static check does not prove that Docker can build on every host or that a specific Chromebook will maintain 60 FPS. Run `sh scripts/smoke-test.sh` in the Codespace to build the browser client and start the Paper server. Actual FPS must be measured in-game on the Chromebook.
+
+The 60 FPS setting is a cap, not a guarantee. Actual frame rate depends on Chromebook hardware, graphics drivers, browser, resolution, world complexity, and network conditions.
