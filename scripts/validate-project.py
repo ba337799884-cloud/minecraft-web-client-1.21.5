@@ -39,8 +39,14 @@ assert "scale(1)" in menu_css and "width: min(220px, 82vw)" in menu_css
 assert "bottom: 15px" in menu_css and "font-size: 6px" in menu_css
 assert "fontSize: 6," in ui_patch
 assert "Private Survival" in ui_patch and "character-screen-button" in ui_patch
-assert "PlayerModelCanvas" in character_picker and "Save Character" in character_picker
+assert "PlayerModelCanvas" in character_picker and "Done" in character_picker
+assert "width={150}" in character_picker and "height={180}" in character_picker
+assert "onClose()" in character_picker and "closeOnEscape" in character_picker
 assert "isLikelySkinImageSize" in character_picker and "alexPngUrl" in character_picker
+picker_css = (ui_dir / "characterPicker.module.css").read_text()
+assert "width: min(520px, calc(100vw - 24px))" in picker_css
+assert "max-height: min(600px, 86vh)" in picker_css
+assert ".closeButton" in picker_css and "position: fixed" in picker_css
 servers = config.get("promoteServers", [])
 assert any(
     server.get("ip") == "minecraft:25565" and server.get("version") == "1.21.5"
