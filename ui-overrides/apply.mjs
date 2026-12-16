@@ -169,6 +169,18 @@ const menuReplacement = `      <div className={styles.menu}>
         />
       )}`
 menu = menu.slice(0, menuStart) + menuReplacement + menu.slice(bottomInfoStart)
+menu = replaceOnce(
+  menu,
+  "style={{ fontSize: 10, color: 'gray' }}",
+  "style={{ fontSize: 6, color: 'gray' }}",
+  'footer build-version label size'
+)
+menu = replaceOnce(
+  menu,
+  "fontSize: 8,",
+  "fontSize: 6,",
+  'footer product-link label size'
+)
 write(menuPath, menu)
 
 console.log('Applied Minecraft-style home screen and character picker overrides.')
