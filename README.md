@@ -28,7 +28,9 @@ Click the character icon in the bottom-right corner to open the compact characte
 - A saved local selection that remains in this browser.
 - A close button, outside-click closing, and Escape-key closing. Press **Done** to save your choice and close the chooser.
 
-The chooser saves a local character preview. It does not change the skin on your authenticated Minecraft account or override the skin other players see on the online server. To make the selected skin visible to friends, apply it to the same Java Edition account you sign into: open the official Minecraft Launcher, choose **Minecraft: Java Edition**, open **Skins**, then select Steve, Alex, or **New Skin** to upload your PNG. See the [official Minecraft skin guide](https://www.minecraft.net/en-us/article/what-is-minecraft-skin).
+When you press **Done**, the browser saves your selection and applies it to your actual local in-game player model and first-person hand when the world finishes loading. Steve, Alex, and your uploaded PNG can therefore appear while you play in this browser.
+
+This is a client-side appearance override: other players do not receive it from the server. To make friends see your custom skin too, apply it to the Java Edition account you sign into: open the official Minecraft Launcher, choose **Minecraft: Java Edition**, open **Skins**, then select Steve, Alex, or **New Skin** to upload your PNG. See the [official Minecraft skin guide](https://www.minecraft.net/en-us/article/what-is-minecraft-skin).
 
 The multiplayer screen also has a **Username** field. It is prefilled with a generated name such as `Player1234`; you can edit the choice for offline-mode servers. This project's private Paper server keeps Microsoft authentication enabled, so it uses each player's authenticated Java Edition account name instead. This protects the whitelist and operator identity.
 
