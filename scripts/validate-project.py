@@ -68,6 +68,7 @@ assert str(mc_env.get("VERSION")) == "1.21.5"
 assert str(mc_env.get("TYPE")).upper() == "PAPER"
 assert str(mc_env.get("ONLINE_MODE")).upper() == "TRUE"
 assert str(mc_env.get("ENABLE_WHITELIST")).lower() == "true"
+assert str(mc_env.get("MODRINTH_PROJECTS", "")).strip() == "chunky"
 assert any(
     "data/minecraft-1.21.5:/data" in str(volume)
     for volume in services["minecraft"].get("volumes", [])
@@ -82,8 +83,17 @@ assert "sh scripts/setup.sh" in readme
 assert "sh scripts/smoke-test.sh" in readme
 assert "60 FPS" in readme and "not a promise" in readme
 assert "Chromebook performance profile" in readme
+assert "sh scripts/pregenerate-world.sh" in readme
+assert "chunky pause" in readme
+
 setup_script = ROOT / "scripts" / "setup.sh"
+pregen_script = ROOT / "scripts" / "pregenerate-world.sh"
 assert setup_script.is_file()
+assert pregen_script.is_file()
+pregen_text = pregen_script.read_text()
+assert 'radius="${1:-256}"' in pregen_text
+assert "chunky start" in pregen_text
+assert "512" in pregen_text
 
 # Exercise setup in isolated temporary folders; never touch a developer's .env.
 def run_setup(input_text: str) -> tuple[subprocess.CompletedProcess[str], Path]:
@@ -115,4 +125,14 @@ assert invalid.returncode != 0
 assert not (invalid_folder / ".env").exists()
 invalid._test_tempdir.cleanup()
 
-print("PASS: deployment wiring, Chromebook profile, and private setup tests are consistent.")
+# Verify that invalid pre-generation radii are rejected before Docker is invoked.
+invalid_radius = subprocess.run(
+    ["sh", str(pregen_script), "9999"],
+    text=True,
+    capture_output=True,
+    check=False,
+)
+assert invalid_radius.returncode != 0
+assert "between 128 and 512" in invalid_radius.stdout + invalid_radius.stderr
+
+print("PASS: deployment wiring, Chromebook profile, Chunky configuration, and setup tests are consistent.")
