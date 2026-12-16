@@ -15,6 +15,21 @@ The bundled client starts with a low-load profile intended to improve frame paci
 
 The 60 FPS setting is a cap, not a promise that every Chromebook will reach 60 FPS. Actual performance depends on the Chromebook model, GPU, CPU, memory, browser, screen resolution, world, and network. Some devices may run below 60 FPS. The performance settings are locked in the bundled configuration so the profile is applied consistently.
 
+## Username and character appearance
+
+The multiplayer screen has a **Username** field. It is prefilled with a generated name such as `Player1234`; you can edit it and the browser client saves the choice.
+
+Important: the editable guest name is used on offline-mode servers. This project's private Paper server keeps Microsoft authentication enabled, so it uses the name on each player's own Java Edition account instead. This is intentional: switching this server to name-only login would let someone pretend to be the owner and could bypass the name-based whitelist or operator identity.
+
+For Steve, Alex, or a custom skin on this private server, change the skin on the same Java Edition account you sign into:
+
+1. Open the official Minecraft Launcher.
+2. Choose **Minecraft: Java Edition**, then open **Skins**.
+3. Choose a default character such as Steve or Alex, or choose **New Skin** to upload your own PNG skin.
+4. Save/apply it, then leave and rejoin the browser server.
+
+The browser client uses the authenticated account's skin; it does not currently have its own in-game skin picker or local skin-file upload button. See the [official Minecraft skin guide](https://www.minecraft.net/en-us/article/what-is-minecraft-skin).
+
 ## Faster world exploration
 
 The Paper server automatically downloads the Chunky plugin. Chunky can pre-generate a small area around the world spawn so the server has terrain ready before players explore it. This can reduce pauses caused by generating brand-new chunks during travel.
