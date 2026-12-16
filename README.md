@@ -2,6 +2,19 @@
 
 A self-hosted browser Minecraft client with a persistent Paper 1.21.5 survival server. The browser client is built from the pinned [zardoy Minecraft Web Client](https://github.com/zardoy/minecraft-web-client) revision in the Dockerfile.
 
+## Chromebook performance profile
+
+The bundled client starts with a low-load profile intended to improve frame pacing on Chromebooks and other lower-powered devices:
+
+- 2-chunk render distance.
+- 60 FPS frame pacing cap, rather than an unlimited loop that can compete with chunk loading.
+- Adaptive resolution and automatic smoothness: the client can lower its drawing resolution and reduce render distance temporarily when it detects stutter.
+- Low-energy chunk meshing, with the WASM mesher retained.
+- Sun shadows, clouds, waving grass, expensive lighting work, and extra visual effects disabled.
+- Entities remain enabled so players, mobs, and other moving game objects still render.
+
+The 60 FPS setting is a cap, not a promise that every Chromebook will reach 60 FPS. Actual performance depends on the Chromebook model, GPU, CPU, memory, browser, screen resolution, world, and network. Some devices may run below 60 FPS. The performance settings are locked in the bundled configuration so the profile is applied consistently.
+
 ## Start in GitHub Codespaces (Chromebook-friendly)
 
 1. Open this repository: [minecraft-web-client-1.21.5](https://github.com/ba337799884-cloud/minecraft-web-client-1.21.5).
@@ -9,6 +22,7 @@ A self-hosted browser Minecraft client with a persistent Paper 1.21.5 survival s
 3. In the Codespaces terminal, run:
 
    ```sh
+   git pull
    sh scripts/setup.sh
    ```
 
@@ -60,6 +74,6 @@ To change the allowed players later, edit the `MC_WHITELIST` line in your local 
 
 ## Checks and verification
 
-GitHub Actions checks the JSON configuration, Compose file, setup script, smoke-test script, and deployment wiring. The setup script is also tested with valid and invalid sample usernames.
+GitHub Actions checks the JSON configuration, Compose file, setup script, smoke-test script, and deployment wiring. The configuration validator also checks that the Chromebook performance profile contains the expected render limits and effects.
 
-A successful static check does not prove that Docker can build on every host or that two real accounts can join. The Codespaces smoke test builds the browser client, starts both containers, and waits for their health checks. Then test a browser join with two Java Edition accounts. Smoothness depends on the server host, each player's browser/GPU, network latency, and player count.
+A successful static check does not prove that Docker can build on every host or that a specific Chromebook will maintain 60 FPS. Run `sh scripts/smoke-test.sh` in your Codespace to build the browser client and start the Paper server. Actual FPS must be measured in-game on the Chromebook.
