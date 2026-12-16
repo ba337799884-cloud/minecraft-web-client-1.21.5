@@ -21,6 +21,7 @@ jobs:
           sh -n scripts/smoke-test.sh
           sh -n scripts/pregenerate-world.sh
           node --check ui-overrides/apply.mjs
+          node --check ui-overrides/patch-renderer.mjs
       - name: Apply UI patch to pinned upstream source
         run: |
           git init /tmp/minecraft-web-client
