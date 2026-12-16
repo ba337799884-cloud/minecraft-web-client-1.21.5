@@ -15,20 +15,19 @@ The bundled client starts with a low-load profile intended to improve frame paci
 
 The 60 FPS setting is a cap, not a promise that every Chromebook will reach 60 FPS. Actual performance depends on the Chromebook model, GPU, CPU, memory, browser, screen resolution, world, and network. Some devices may run below 60 FPS. The performance settings are locked in the bundled configuration so the profile is applied consistently.
 
-## Username and character appearance
+## Home screen and character chooser
 
-The multiplayer screen has a **Username** field. It is prefilled with a generated name such as `Player1234`; you can edit it and the browser client saves the choice.
+The home screen uses the live Minecraft panorama and title logo, with large **Singleplayer**, **Multiplayer**, and **Private Survival** buttons. The bottom row has Language, Options, Quit Game, and a character icon. The Private Survival button opens the multiplayer list for your self-hosted Paper world; it is not Microsoft Realms.
 
-Important: the editable guest name is used on offline-mode servers. This project's private Paper server keeps Microsoft authentication enabled, so it uses the name on each player's own Java Edition account instead. This is intentional: switching this server to name-only login would let someone pretend to be the owner and could bypass the name-based whitelist or operator identity.
+Click the character icon in the bottom-right corner to open the character chooser. It includes:
 
-For Steve, Alex, or a custom skin on this private server, change the skin on the same Java Edition account you sign into:
+- A 3D preview for **Steve** and **Alex**, with their Classic and Slim arm models.
+- A PNG upload option for your own skin (64×64 or 64×32 pixels; larger 2× sizes are accepted).
+- A saved local selection that remains in this browser.
 
-1. Open the official Minecraft Launcher.
-2. Choose **Minecraft: Java Edition**, then open **Skins**.
-3. Choose a default character such as Steve or Alex, or choose **New Skin** to upload your own PNG skin.
-4. Save/apply it, then leave and rejoin the browser server.
+The chooser saves a local character preview. It does not change the skin on your authenticated Minecraft account or override the skin other players see on the online server. To make the selected skin visible to friends, apply it to the same Java Edition account you sign into: open the official Minecraft Launcher, choose **Minecraft: Java Edition**, open **Skins**, then select Steve, Alex, or **New Skin** to upload your PNG. See the [official Minecraft skin guide](https://www.minecraft.net/en-us/article/what-is-minecraft-skin).
 
-The browser client uses the authenticated account's skin; it does not currently have its own in-game skin picker or local skin-file upload button. See the [official Minecraft skin guide](https://www.minecraft.net/en-us/article/what-is-minecraft-skin).
+The multiplayer screen also has a **Username** field. It is prefilled with a generated name such as `Player1234`; you can edit the choice for offline-mode servers. This project's private Paper server keeps Microsoft authentication enabled, so it uses each player's authenticated Java Edition account name instead. This protects the whitelist and operator identity.
 
 ## Faster world exploration
 
