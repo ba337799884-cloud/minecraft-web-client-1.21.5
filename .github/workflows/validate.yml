@@ -19,5 +19,6 @@ jobs:
         run: |
           sh -n scripts/setup.sh
           sh -n scripts/smoke-test.sh
+          sh -n scripts/pregenerate-world.sh
       - name: Check deployment wiring and setup behavior
         run: python scripts/validate-project.py
