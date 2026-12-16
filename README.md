@@ -13,16 +13,13 @@ A self-hosted browser Minecraft client with a persistent Paper 1.21.5 survival s
    ```
 
 4. Enter your exact Minecraft **Java Edition profile name** when asked. Enter your friends' Java usernames separated by commas, or press Enter to skip. The script creates a private `.env` file and validates the usernames. You do not need to open nano.
-5. Build and start the server:
+5. Build the browser client, start the Paper server, and wait for both health checks:
 
    ```sh
-   docker compose config -q
-   docker compose build
-   docker compose up -d
-   docker compose ps
+   sh scripts/smoke-test.sh
    ```
 
-6. Wait for the web and Minecraft containers to become healthy. In the Codespaces **Ports** tab, open port **8080** in your browser.
+6. When the script reports that both services are healthy, open the Codespaces **Ports** tab and open port **8080** in your browser.
 
 Keep the forwarded port **Private**. This app includes a TCP network proxy; do not expose it publicly or port-forward it to the internet. For friends outside your home network, use a private, authenticated network connection.
 
@@ -32,7 +29,7 @@ Every player must own Minecraft Java Edition and sign in with their own account 
 
 ## Start on your own computer
 
-Install Docker Desktop (Windows/macOS) or Docker Engine with Docker Compose v2 (Linux), clone this repository, run `sh scripts/setup.sh`, then run the Docker Compose commands above. Open `http://localhost:8080`.
+Install Docker Desktop (Windows/macOS) or Docker Engine with Docker Compose v2 (Linux), clone this repository, run `sh scripts/setup.sh`, then run `sh scripts/smoke-test.sh`. Open `http://localhost:8080` after both containers become healthy.
 
 ## Play with friends
 
@@ -57,9 +54,6 @@ docker compose exec minecraft rcon-cli list
 
 # Stop the services (world data is kept)
 docker compose down
-
-# Run the Docker build/start/health smoke test
-sh scripts/smoke-test.sh
 ```
 
 To change the allowed players later, edit the `MC_WHITELIST` line in your local `.env` file and restart the Minecraft service with `docker compose up -d`. Put your own Java username in `MC_OPS` to make yourself a server operator.
@@ -68,4 +62,4 @@ To change the allowed players later, edit the `MC_WHITELIST` line in your local 
 
 GitHub Actions checks the JSON configuration, Compose file, setup script, smoke-test script, and deployment wiring. The setup script is also tested with valid and invalid sample usernames.
 
-A successful static check does not prove that Docker can build on every host or that two real accounts can join. Run `sh scripts/smoke-test.sh` on your Codespace, then test a browser join with two Java Edition accounts. Smoothness depends on the server host, each player's browser/GPU, network latency, and player count.
+A successful static check does not prove that Docker can build on every host or that two real accounts can join. The Codespaces smoke test builds the browser client, starts both containers, and waits for their health checks. Then test a browser join with two Java Edition accounts. Smoothness depends on the server host, each player's browser/GPU, network latency, and player count.
