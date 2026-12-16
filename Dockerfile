@@ -15,7 +15,8 @@ RUN node /tmp/ui-overrides/apply.mjs /app /tmp/ui-overrides
 
 RUN corepack enable \
     && node ./scripts/dockerPrepare.mjs \
-    && pnpm install
+    && pnpm install \
+    && node /tmp/ui-overrides/patch-renderer.mjs /app
 
 ARG DOWNLOAD_SOUNDS=false
 ARG DISABLE_SERVICE_WORKER=false
