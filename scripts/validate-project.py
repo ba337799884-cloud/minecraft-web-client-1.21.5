@@ -50,7 +50,7 @@ compose_text = (ROOT / "docker-compose.yml").read_text()
 assert f"CLIENT_REF: ${{CLIENT_REF:-{commit.group(1)}}}" in compose_text
 assert "CLIENT_REF=" + commit.group(1) in env_example
 assert "sh scripts/setup.sh" in readme
-assert "containers to become healthy" in readme
+assert "sh scripts/setup.sh" in readme and "sh scripts/smoke-test.sh" in readme
 assert setup_script.is_file()
 
 # Exercise setup in isolated temporary folders; never touch a developer's .env.
