@@ -20,6 +20,7 @@ readme = (ROOT / "README.md").read_text()
 
 assert config.get("defaultProxy") == ":8080"
 assert config.get("p2pRelayServer", "").startswith("wss://")
+assert config.get("defaultUsername") == "Player{0-9999}"
 servers = config.get("promoteServers", [])
 assert any(
     server.get("ip") == "minecraft:25565" and server.get("version") == "1.21.5"
