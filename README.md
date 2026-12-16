@@ -21,11 +21,12 @@ The home screen uses the Minecraft panorama and title logo, with **Singleplayer*
 
 The classic menu panorama is kept clear of decorative squid models, which previously appeared as dark floating shapes in the sky. This affects only the title-screen background; squid and other entities in the actual game world are unchanged.
 
-Click the character icon in the bottom-right corner to open the character chooser. It includes:
+Click the character icon in the bottom-right corner to open the compact character chooser. It includes:
 
-- A 3D preview for **Steve** and **Alex**, with their Classic and Slim arm models.
+- A smaller 3D preview for **Steve** and **Alex**, with their Classic and Slim arm models.
 - A PNG upload option for your own skin (64×64 or 64×32 pixels; larger 2× sizes are accepted).
 - A saved local selection that remains in this browser.
+- A close button, outside-click closing, and Escape-key closing. Press **Done** to save your choice and close the chooser.
 
 The chooser saves a local character preview. It does not change the skin on your authenticated Minecraft account or override the skin other players see on the online server. To make the selected skin visible to friends, apply it to the same Java Edition account you sign into: open the official Minecraft Launcher, choose **Minecraft: Java Edition**, open **Skins**, then select Steve, Alex, or **New Skin** to upload your PNG. See the [official Minecraft skin guide](https://www.minecraft.net/en-us/article/what-is-minecraft-skin).
 
